@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sanrio World - 三麗鷗明星世界</title>
+    <link rel="icon" href="pictures/logo.png">
+    <!-- Nhúng Bootstrap 5 CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts cho kiểu chữ dễ thương -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* === CSS TÙY CHỈNH CHO TRANG WEB SANRIO === */
+        body {
+            <img src="pictures/logo.png" alt="Logo" style="width: 80px; object-fit: conraint;">
+            font-family: 'Fredoka', 'Microsoft JhengHei', sans-serif;
+            background-color: #fff5f7;
+            color: #5a4b51;
+        }
+
+        /* Banner Header */
+        .sanrio-header {
+            background: linear-gradient(135deg, #ffb6c1, #ffd1dc);
+            border-bottom: 5px solid #ff8fa3;
+            box-shadow: 0 4px 15px rgba(255, 143, 163, 0.3);
+        }
+
+        .sanrio-title {
+            color: #ff3366;
+            text-shadow: 2px 2px 0px #ffffff;
+            font-weight: 600;
+        }
+
+        /* Khung nhân vật (Cards) */
+        .character-card {
+            border: none;
+            border-radius: 20px;
+            overflow: hidden;
+            background: #ffffff;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .character-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(255, 143, 163, 0.3);
+        }
+
+        .card-img-container {
+            height: 220px;
+            background-color: #fff9fa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+        }
+
+        .card-img-container img {
+            max-height: 100%;
+            max-width: 100%;
+            object-fit: contain;
+            transition: transform 0.3s ease;
+        }
+
+        .character-card:hover .card-img-container img {
+            transform: scale(1.1);
+        }
+
+        .card-title {
+            color: #ff477e;
+            font-size: 1.4rem;
+            font-weight: bold;
+        }
+
+        /* Banner nổi bật trung tâm */
+        .highlight-box {
+            background: #ffffff;
+            border-radius: 25px;
+            border: 3px dashed #ff8fa3;
+            padding: 30px;
+        }
+
+        /* Nút bấm dễ thương */
+        .btn-sanrio {
+            background-color: #ff758f;
+            color: white;
+            border-radius: 50px;
+            padding: 10px 25px;
+            font-weight: bold;
+            border: none;
+            transition: 0.3s;
+        }
+
+        .btn-sanrio:hover {
+            background-color: #ff4d6d;
+            color: white;
+            box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4);
+        }
+
+        /* Footer */
+        footer {
+            background-color: #ffb6c1;
+            color: #5a4b51;
+            font-weight: 600;
+        }
+        /* Nền chấm bi hồng pastel */
+/* Nền chấm bi hồng pastel */
+body {
+    background-color: #fff5f7;
+    background-image: radial-gradient(#ffc2d1 1.2px, transparent 1.2px);
+    background-size: 24px 24px;
+}
+/* Hiệu ứng nổi nhẹ khi rê chuột vào khung trắng */
+.bg-white.rounded-4, .highlight-box {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.bg-white.rounded-4:hover, .highlight-box:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(255, 117, 143, 0.2) !important;
+}
+        /* Trang trí chữ Sanrio World kiểu sticker nổi 3D */
+.sanrio-title {
+    color: #ff2e63;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-shadow:
+        -2px -2px 0 #ffffff,
+         2px -2px 0 #ffffff,
+        -2px  2px 0 #ffffff,
+         2px  2px 0 #ffffff,
+         0px  5px 12px rgba(255, 77, 109, 0.45);
+    display: inline-block;
+    transition: transform 0.3s ease;
+}
+
+.sanrio-title:hover {
+    transform: scale(1.06) rotate(-1.5deg);
+}
+    </style>
+</head>
+<body>
+<!-- Thanh menu điều hướng trên cùng -->
+<nav class="navbar navbar-expand-lg bg-white shadow-sm sticky-top">
+    <div class="container">
+        <a class="navbar-brand fw-bold text-danger d-flex align-items-center gap-2" href="#">
+            <img src="pictures/logo.png"alt="logo" height="32" class="d-inline-block">
+            <span>Sanrio World</span>    
+        </a>
+        <div class="d-flex gap-3 align-items-center">
+            <a href="#" class="nav-link text-dark fw-medium">首頁</a>
+            <a href="#characters" class="nav-link text-dark fw-medium">超人氣角色</a>
+            <a href="#schedule" class="nav-link text-dark fw-medium">時間表</a>
+            <a href="#contactModal" data-bs-toggle="modal" class="btn btn-sm btn-danger rounded-pill px-3">聯絡我們</a>
+        </div>
+    </div>
+</nav>
+    <!-- 1. Header & Banner -->
+    <div class="bg-warning bg-opacity-25 border-bottom border-warning-subtle py-2 text-center small fw-bold text-danger mb-4">
+    ✨ 最新公告：三麗鷗聖誕特別企劃 2026 登場！點選下方角色卡片查看最新周邊與故事 ✨
+</div>
+    <header class="sanrio-header text-center py-5 mb-0">
+        <div class="container">
+            <h1 class="display-3 sanrio-title mb-2">🎀 Sanrio World 🎀</h1>
+            <p class="fs-4 text-white font-weight-bold">歡迎來到三麗鷗夢幻明星世界</p>
+        </div>
+    </header>
+
+    <!-- 2. Khung giới thiệu chính -->
+    <section class="container mb-5">
+        <div class="highlight-box text-center shadow-sm">
+            <h2 class="text-danger mb-3">💖 探索可愛的三麗鷗角色 💖</h2>
+            <p class="lead text-muted">
+                三麗鷗（Sanrio）創立於日本，致力於傳播快樂與友誼。這裡聚集了全世界最受歡迎的可愛明星們！
+            </p>
+        </div>
+    </section>
+    <!-- Khối bổ sung kiểu 2 cột chèn giữa phần giới thiệu và danh sách thẻ -->
+<div class="container my-4">
+    <div class="row align-items-center bg-white p-4 rounded-4 shadow-sm">
+        <div class="col-md-7">
+            <h4 class="text-danger fw-bold mb-2">✨ 精選明星主題企劃 ✨</h4>
+            <p class="text-secondary mb-3">
+                一起來看看 Sanrio 家族的超人氣角色吧！點選下方卡片就能了解更多角色小故事與官方資訊。
+            </p>
+            <a href="#characters" class="btn btn-danger rounded-pill px-4">立即探索</a>
+        </div>
+        <div class="col-md-5 text-center mt-3 mt-md-0">
+            <img src="pictures/sanrio.png" alt="Sanrio Highlight" class="img-fluid rounded-3" style="max-height: 160px; object-fit: contain;">
+        </div>
+    </div>
+    <!-- Khung Video giới thiệu Sanrio -->
+<section class="container my-5">
+    <div class="bg-white p-4 rounded-4 shadow-sm text-center">
+        <h3 class="text-danger fw-bold mb-3">🎬 三麗鷗精彩影片 🎬</h3>
+        <div class="ratio ratio-16x9 rounded-3 overflow-hidden shadow-sm mx-auto" style="max-width: 800px;">
+            <video controls>
+                <source src="video/gt%20sanrio.mp4" type="video/mp4">
+            </video>
+        </div>
+    </div>
+</section>
+</div>
+
+    <!-- 3. Danh sách nhân vật (Hình ảnh qua URL CDN) -->
+    <section class="container my-5">
+        <div class="row g-4">
+        <!-- Danh sách nhân vật -->
+        <div class="row g-4">
+            
+            <!-- Hello Kitty -->
+            <div class="col-md-4">
+                <div class="card character-card h-100">
+                    <div class="card-img-container">
+                        <img src="pictures/kitty.png" alt="Hello Kitty">
+                    </div>
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Hello Kitty (凱蒂貓)</h5>
+                        <p class="card-text text-secondary">左耳帶著紅色蝴蝶結的可愛小女孩，標誌性的形象風靡全球。</p>
+                        <a href="https://www.sanrio.com.tw/" target="_blank" class="btn btn-sanrio">查看詳情</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cinnamoroll -->
+            <div class="col-md-4">
+                <div class="card character-card h-100">
+                    <div class="card-img-container">
+                        <img src="pictures/cinnamoro11.png" alt="Cinnamoroll">
+                    </div>
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Cinnamoroll (大耳狗)</h5>
+                        <p class="card-text text-secondary">在雲朵上誕生的白色大耳狗，擁有像肉桂捲一樣捲捲的尾巴。</p>
+                        <a href="https://www.sanrio.com.tw/" target="_blank" class="btn btn-sanrio">查看詳情</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- My Melody -->
+            <div class="col-md-4">
+                <div class="card character-card h-100">
+                    <div class="card-img-container">
+                        <img src="pictures/melody.png" alt="My Melody">
+                    </div>
+                    <div class="card-body text-center">
+                        <h5 class="card-title">My Melody (美樂蒂)</h5>
+                        <p class="card-text text-secondary">戴著粉紅色兜帽的可愛小兔兔，性格坦率直爽且非常喜歡烤餅乾。</p>
+                        <a href="https://www.sanrio.com.tw/" target="_blank" class="btn btn-sanrio">查看詳情</a>
+                    </div>
+                </div>
+            </div>
+
+       
+
+            <!-- Kuromi -->
+            <div class="col-md-4">
+                <div class="card character-card h-100">
+                    <div class="card-img-container">
+                        <img src="pictures/kuromi.png" alt="kuromi">
+                    </div>
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Kuromi (庫洛米)</h5>
+                        <p class="card-text text-secondary">戴著黑色頭巾與粉紅骷髏圖樣，自稱美樂蒂的高傲競爭對手。</p>
+                        <a href="https://www.sanrio.com.tw/" target="_blank" class="btn btn-sanrio">查看詳情</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pompompurin -->
+            <div class="col-md-4">
+                <div class="card character-card h-100">
+                    <div class="card-img-container">
+                        <img src="pictures/pompom.png" alt="pompom">
+                    </div>
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Pompompurin (布丁狗)</h5>
+                        <p class="card-text text-secondary">戴著棕色貝雷帽的黃色黃金獵犬，最喜歡吃媽媽做的布丁。</p>
+                        <a href="https://www.sanrio.com.tw/" target="_blank" class="btn btn-sanrio">查看詳情</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pochacco -->
+            <div class="col-md-4">
+                <div class="card character-card h-100">
+                    <div class="card-img-container">
+                        <img src="pictures/pochaco.png" alt="pochacco">
+                    </div>
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Pochacco (帕恰狗)</h5>
+                        <p class="card-text text-secondary">活潑好奇的小黑耳狗，最喜歡散步和吃香蕉冰淇淋。</p>
+                        <a href="https://www.sanrio.com.tw/" target="_blank" class="btn btn-sanrio">查看詳情</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+    <!-- 4. Footer chân trang -->
+<footer class="bg-white border-top py-5 mt-5">
+    <div class="container text-center">
+        <h4 class="fw-bold text-danger mb-3">Sanrio World</h4>
+
+        <ul class="list-inline mb-4">
+            <li class="list-inline-item mx-3">
+                <a href="#" class="text-decoration-none text-dark fw-medium">首頁</a>
+            </li>
+            <li class="list-inline-item mx-3">
+                <a href="shop.html" class="text-decoration-none text-dark fw-medium">商品</a>
+            </li>
+            <li class="list-inline-item mx-3">
+                <a href="#contactModal" data-bs-toggle="modal" class="text-decoration-none text-dark fw-medium">聯絡</a>
+            </li>
+        </ul>
+
+        <p class="text-muted mb-2">Stay in touch</p>
+        <div class="d-flex justify-content-center gap-3 mb-4 fs-5">
+            <a href="https://www.instagram.com/sanrio_tw/" target="_blank" class="text-dark text-decoration-none" title="Instagram">📷</a>
+            <a href="https://www.facebook.com/share/19u4zRSaXW/?mibextid=wwXIf" target="_blank" class="text-dark text-decoration-none" title="Facebook">📘</a>
+            <a href="https://youtube.com/@sanriojapan?si=BXgfiMtC5cSAF-gl" target="_blank" class="text-dark text-decoration-none" title="YouTube">▶️</a>
+        </div>
+
+        <p class="text-muted small mb-0">© 2026 Sanrio Fan Page | 網頁設計作業</p>
+    </div>
+</footer>
+
+<!-- Hộp thoại liên hệ khi bấm 聯絡 -->
+<div class="modal fade" id="contactModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content rounded-4">
+            <div class="modal-header">
+                <h5 class="modal-title fw-bold">聯絡我們 (Contact)</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body text-start">
+                <p class="mb-2"><strong>Email:</strong> contact@sanrioworld-demo.tw</p>
+                <p class="mb-0"><strong>營業時間:</strong> 週一至週五 09:00 - 18:00</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary rounded-pill" data-bs-dismiss="modal">關閉</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <!-- Bootstrap JS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

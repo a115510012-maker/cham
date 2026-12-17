@@ -1,0 +1,55 @@
+/* Custom CSS cho trang Sanrio */
+body {
+    font-family: 'Microsoft JhengHei', sans-serif;
+    background-color: #fff0f5;
+    color: #5a4b51;
+}
+
+.sanrio-header {
+    background: linear-gradient(135deg, #ffb6c1, #ffd1dc);
+    border-bottom: 4px solid #ff8fa3;
+}
+
+.character-card {
+    border: none;
+    border-radius: 20px;
+    background: #ffffff;
+    transition: transform 0.3s ease;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+}
+
+.character-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 25px rgba(255, 143, 163, 0.3);
+}
+
+.card-img-container {
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+    background-color: #fff9fa;
+    border-radius: 20px 20px 0 0;
+}
+
+.card-img-container img {
+    max-height: 100%;
+    max-width: 100%;
+    object-fit: contain;
+}
+
+.btn-sanrio {
+    background-color: #ff758f;
+    color: white;
+    border-radius: 50px;
+    padding: 8px 25px;
+    font-weight: bold;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-sanrio:hover {
+    background-color: #ff4d6d;
+    color: white;
+}

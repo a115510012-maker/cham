@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sanrio World - 可愛商品專區</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #fff5f7;
+            background-image: radial-gradient(#ffc2d1 1.2px, transparent 1.2px);
+            background-size: 24px 24px;
+        }
+        .sanrio-header {
+            background: linear-gradient(135deg, #ffb3c6 0%, #ff8fab 100%);
+            color: white;
+        }
+        .sanrio-title {
+            color: #ff2e63;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-shadow:
+                -2px -2px 0 #ffffff,
+                 2px -2px 0 #ffffff,
+                -2px  2px 0 #ffffff,
+                 2px  2px 0 #ffffff,
+                 0px  5px 12px rgba(255, 77, 109, 0.45);
+        }
+        .product-card {
+            border: 2px solid #ffe5ec;
+            border-radius: 20px;
+            overflow: hidden;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            background: #ffffff;
+        }
+        .product-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 25px rgba(255, 117, 143, 0.25);
+        }
+        .product-img-box {
+            height: 200px;
+            background-color: #fff0f3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+        }
+        .product-img-box img {
+            max-height: 100%;
+            max-width: 100%;
+            object-fit: contain;
+        }
+        .btn-sanrio {
+            background-color: #ff758f;
+            color: white;
+            border-radius: 50px;
+            padding: 8px 22px;
+            font-weight: bold;
+            border: none;
+        }
+        .btn-sanrio:hover {
+            background-color: #ff4d6d;
+            color: white;
+        }
+        footer {
+            background-color: #ffb6c1;
+            color: #5a4b51;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Thanh menu điều hướng -->
+    <nav class="navbar navbar-expand-lg bg-white shadow-sm sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-danger d-flex align-items-center gap-2" href="shop.html">
+                <img src="pictures/logo.png" alt="Sanrio Logo" height="32">
+                <span>Sanrio World</span>
+            </a>
+            <div class="d-flex gap-3 align-items-center">
+                <a href="index.html" class="nav-link text-dark fw-medium">首頁</a>
+                <a href="shop.html" class="nav-link text-danger fw-bold">商品</a>
+                <a href="shop.html#schedule" class="nav-link text-dark fw-medium">時間表</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Banner tiêu đề trang sản phẩm -->
+    <header class="sanrio-header text-center py-5 mb-5">
+        <div class="container">
+            <h1 class="display-4 sanrio-title mb-2">🛍️ 三麗鷗可愛商品專區 🛍️</h1>
+            <p class="fs-5 text-white fw-bold mb-0">精選人氣角色限定周邊與夢幻小物</p>
+        </div>
+    </header>
+
+    <!-- Danh sách sản phẩm 3 cột ngang -->
+    <section class="container mb-5">
+        <div class="row g-4">
+            <!-- Sản phẩm 1: Hello Kitty -->
+            <div class="col-md-4">
+                <div class="card product-card h-100 text-center">
+                    <div class="product-img-box">
+                        <img src="pictures/kitty.png" alt="Hello Kitty 玩偶">
+                    </div>
+                    <div class="card-body">
+                        <span class="badge bg-danger bg-opacity-10 text-danger mb-2">熱銷推薦</span>
+                        <h5 class="card-title fw-bold">Hello Kitty 經典蝴蝶結絨毛玩偶</h5>
+                        <p class="card-text text-secondary small">柔軟親膚材質，附贈限量粉色蝴蝶結吊飾。</p>
+                        <p class="fs-5 fw-bold text-danger mb-3">NT$ 680</p>
+                        <button class="btn btn-sanrio" onclick="alert('已加入購物車！🎀')">加入購物車</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sản phẩm 2: Cinnamoroll -->
+            <div class="col-md-4">
+                <div class="card product-card h-100 text-center">
+                    <div class="product-img-box">
+                        <img src="pictures/cinnamoro11.png" alt="大耳狗馬克杯">
+                    </div>
+                    <div class="card-body">
+                        <span class="badge bg-info bg-opacity-10 text-primary mb-2">新品上市</span>
+                        <h5 class="card-title fw-bold">Cinnamoroll 雲朵造型陶瓷馬克杯</h5>
+                        <p class="card-text text-secondary small">立體大耳狗杯蓋設計，陪伴你的下午茶時光。</p>
+                        <p class="fs-5 fw-bold text-danger mb-3">NT$ 450</p>
+                        <button class="btn btn-sanrio" onclick="alert('已加入購物車！☁️')">加入購物車</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sản phẩm 3: My Melody -->
+            <div class="col-md-4">
+                <div class="card product-card h-100 text-center">
+                    <div class="product-img-box">
+                        <img src="pictures/melody.png" alt="美樂蒂收納包">
+                    </div>
+                    <div class="card-body">
+                        <span class="badge bg-warning bg-opacity-25 text-dark mb-2">限量款式</span>
+                        <h5 class="card-title fw-bold">My Melody 蕾絲花邊化妝收納包</h5>
+                        <p class="card-text text-secondary small">大容量多夾層設計，輕鬆收納隨身小物。</p>
+                        <p class="fs-5 fw-bold text-danger mb-3">NT$ 390</p>
+                        <button class="btn btn-sanrio" onclick="alert('已加入購物車！🌸')">加入購物車</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sản phẩm 4: Kuromi -->
+            <div class="col-md-4">
+                <div class="card product-card h-100 text-center">
+                    <div class="product-img-box">
+                        <img src="pictures/kuromi.png" alt="酷洛米筆記本">
+                    </div>
+                    <div class="card-body">
+                        <span class="badge bg-dark bg-opacity-10 text-dark mb-2">人氣文具</span>
+                        <h5 class="card-title fw-bold">Kuromi 甜酷風精裝筆記本組</h5>
+                        <p class="card-text text-secondary small">內附可愛貼紙與彩頁，寫筆記也能心情滿分。</p>
+                        <p class="fs-5 fw-bold text-danger mb-3">NT$ 250</p>
+                        <button class="btn btn-sanrio" onclick="alert('已加入購物車！💜')">加入購物車</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sản phẩm 5: Pompompurin -->
+            <div class="col-md-4">
+                <div class="card product-card h-100 text-center">
+                    <div class="product-img-box">
+                        <img src="pictures/pompom.png" alt="布丁狗抱枕">
+                    </div>
+                    <div class="card-body">
+                        <span class="badge bg-warning bg-opacity-25 text-dark mb-2">30週年限定</span>
+                        <h5 class="card-title fw-bold">Pompompurin 軟綿綿午睡抱枕</h5>
+                        <p class="card-text text-secondary small">超療癒布丁造型，辦公室與居家必備。</p>
+                        <p class="fs-5 fw-bold text-danger mb-3">NT$ 590</p>
+                        <button class="btn btn-sanrio" onclick="alert('已加入購物車！🍮')">加入購物車</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sản phẩm 6: Pochacco -->
+            <div class="col-md-4">
+                <div class="card product-card h-100 text-center">
+                    <div class="product-img-box">
+                        <img src="pictures/pochaco.png" alt="帕恰狗帆布袋">
+                    </div>
+                    <div class="card-body">
+                        <span class="badge bg-success bg-opacity-10 text-success mb-2">日常百搭</span>
+                        <h5 class="card-title fw-bold">Pochacco 運動風手提帆布袋</h5>
+                        <p class="card-text text-secondary small">厚磅純棉材質，上學逛街都輕便好看。</p>
+                        <p class="fs-5 fw-bold text-danger mb-3">NT$ 420</p>
+                        <button class="btn btn-sanrio" onclick="alert('已加入購物車！🐾')">加入購物車</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-4 text-center">
+        <div class="container">
+            <h5 class="fw-bold text-danger mb-3">Sanrio World</h5>
+            <ul class="list-inline mb-3">
+                <li class="list-inline-item mx-3"><a href="index.html" class="text-decoration-none text-dark">首頁</a></li>
+                <li class="list-inline-item mx-3"><a href="shop.html#contactModal" class="text-decoration-none text-dark">聯絡</a></li>
+            </ul>
+            <p class="small mb-0">© 2026 Sanrio Fan Page | 網頁設計作業</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
